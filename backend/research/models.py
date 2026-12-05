@@ -242,3 +242,62 @@ class Publication(models.Model):
 
     def __str__(self) -> str:
         return self.title
+
+
+class OrganizationalRole(models.Model):
+    CATEGORY_CHOICES = [
+        ("Executive Leadership", "Executive Leadership"),
+        ("Scientific Advisors", "Scientific Advisors"),
+        ("Advisory Board", "Advisory Board"),
+        ("Research Division Heads", "Research Division Heads"),
+        ("Scientific Research Team", "Scientific Research Team"),
+    ]
+
+    title = models.CharField(max_length=160)
+    category = models.CharField(max_length=64, choices=CATEGORY_CHOICES)
+    rank_order = models.PositiveIntegerField(default=1)
+    description = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ["rank_order", "title"]
+
+    def __str__(self) -> str:
+        return f"{self.title} ({self.category})"
+
+
+class RoleAssignment(models.Model):
+    researcher = models.ForeignKey(
+        ResearcherProfile,
+        on_delete=models.CASCADE,
+        related_name="role_assignments",
+    )
+    role = models.ForeignKey(
+        OrganizationalRole,
+        on_delete=models.CASCADE,
+        related_name="assignments",
+    )
+    domain = models.ForeignKey(
+        ResearchDomain,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="role_assignments",
+    )
+    start_date = models.DateField()
+    end_date = models.DateField(null=True, blank=True)
+    active = models.BooleanField(default=True)
+    assigned_by = models.ForeignKey(
+        ResearcherProfile,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="granted_role_assignments",
+    )
+
+    class Meta:
+        ordering = ["-active", "-start_date", "-id"]
+
+    def __str__(self) -> str:
+        status_label = "Active" if self.active else "Ended"
+        return f"{self.researcher.name} -> {self.role.title} [{status_label}]"
+

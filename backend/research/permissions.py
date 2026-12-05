@@ -110,3 +110,28 @@ class ResearcherProfilePermission(BasePermission):
 class IsAdminGroup(BasePermission):
     def has_permission(self, request, view):
         return is_in_group(request.user, "Admin") and request.user.has_perm("auth.change_user")
+
+
+class OrganizationalRolePermission(DjangoModelPermissionsOrAnonReadOnly):
+    """
+    Only users with the Admin System Role (add/change/delete_organizationalrole)
+    may create, update, or remove organizational role definitions.
+    """
+
+    def has_permission(self, request, view):
+        if request.method in SAFE_METHODS:
+            return True
+        return is_in_group(request.user, "Admin") and super().has_permission(request, view)
+
+
+class RoleAssignmentPermission(DjangoModelPermissionsOrAnonReadOnly):
+    """
+    Only users with the Admin System Role (add/change/delete_roleassignment)
+    may assign, end, reactivate, or remove organizational role assignments.
+    """
+
+    def has_permission(self, request, view):
+        if request.method in SAFE_METHODS:
+            return True
+        return is_in_group(request.user, "Admin") and super().has_permission(request, view)
+

@@ -19,12 +19,16 @@ import { PortalOverviewPage } from '@/src/pages/portal/PortalOverviewPage';
 import { PortalProjectsPage } from '@/src/pages/portal/PortalProjectsPage';
 import { PortalProjectManagePage } from '@/src/pages/portal/PortalProjectManagePage';
 import { PortalResearchersPage } from '@/src/pages/portal/PortalResearchersPage';
+import { PortalOrganizationalRolesPage } from '@/src/pages/portal/PortalOrganizationalRolesPage';
 import { PortalProfilePage } from '@/src/pages/portal/PortalProfilePage';
+import { PortalChangePasswordPage } from '@/src/pages/portal/PortalChangePasswordPage';
 import { PortalPublicationsPage } from '@/src/pages/portal/PortalPublicationsPage';
 import {
   PortalResearchAreasPage,
   PortalSettingsPage,
 } from '@/src/pages/portal/PortalSubPages';
+import { LoginPage } from '@/src/pages/auth/LoginPage';
+import { RegisterPage } from '@/src/pages/auth/RegisterPage';
 
 export default function App() {
   return (
@@ -44,6 +48,8 @@ export default function App() {
               <Route path="/publications" element={<PublicationsPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
             </Route>
 
             <Route path="/portal" element={<PortalLayout />}>
@@ -52,8 +58,10 @@ export default function App() {
               <Route path="projects/:id" element={<PortalProjectManagePage />} />
               <Route path="research-areas" element={<PortalResearchAreasPage />} />
               <Route path="researchers" element={<PortalResearchersPage />} />
+              <Route path="organizational-roles" element={<PortalOrganizationalRolesPage />} />
               <Route path="publications" element={<PortalPublicationsPage />} />
               <Route path="profile" element={<PortalProfilePage />} />
+              <Route path="change-password" element={<PortalChangePasswordPage />} />
               <Route path="settings" element={<PortalSettingsPage />} />
             </Route>
 

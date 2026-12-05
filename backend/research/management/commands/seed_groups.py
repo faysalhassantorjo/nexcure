@@ -23,6 +23,14 @@ GROUP_PERMISSION_MAP = {
         ("research", "change_publication"),
         ("research", "delete_publication"),
         ("research", "view_publication"),
+        ("research", "add_organizationalrole"),
+        ("research", "change_organizationalrole"),
+        ("research", "delete_organizationalrole"),
+        ("research", "view_organizationalrole"),
+        ("research", "add_roleassignment"),
+        ("research", "change_roleassignment"),
+        ("research", "delete_roleassignment"),
+        ("research", "view_roleassignment"),
         ("auth", "change_user"),
         ("auth", "view_user"),
     ],
@@ -42,12 +50,16 @@ GROUP_PERMISSION_MAP = {
         ("research", "add_publication"),
         ("research", "change_publication"),
         ("research", "view_publication"),
+        ("research", "view_organizationalrole"),
+        ("research", "view_roleassignment"),
     ],
     "Members": [
         ("research", "view_researchdomain"),
         ("research", "view_project"),
         ("research", "view_projectmembership"),
         ("research", "view_publication"),
+        ("research", "view_organizationalrole"),
+        ("research", "view_roleassignment"),
         ("research", "request_join_project"),
         ("research", "view_projectjoinrequest"),
     ],
@@ -71,6 +83,6 @@ class Command(BaseCommand):
             action_label = "Created" if created else "Updated"
             self.stdout.write(
                 self.style.SUCCESS(
-                    f"{action_label} Django Group '{group_name}' with {len(permissions)} permissions."
+                    f"{action_label} System Role '{group_name}' with {len(permissions)} permissions."
                 )
             )

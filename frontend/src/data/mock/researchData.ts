@@ -243,6 +243,7 @@ export const initialResearchAreas: ResearchArea[] = [
 export const initialResearchers: Researcher[] = [
   {
     id: 'res-henrik',
+    username: 'hlindqvist',
     slug: 'henrik-lindqvist',
     name: 'Dr. Henrik Lindqvist',
     email: 'h.lindqvist@nexcure-lab.org',
@@ -294,6 +295,7 @@ export const initialResearchers: Researcher[] = [
   },
   {
     id: 'res-amara',
+    username: 'aokafor',
     slug: 'amara-okafor',
     name: 'Dr. Amara Okafor',
     email: 'a.okafor@nexcure-lab.org',
@@ -345,6 +347,7 @@ export const initialResearchers: Researcher[] = [
   },
   {
     id: 'res-kenji',
+    username: 'kwatanabe',
     slug: 'kenji-watanabe',
     name: 'Dr. Kenji Watanabe',
     email: 'k.watanabe@nexcure-lab.org',
@@ -395,6 +398,7 @@ export const initialResearchers: Researcher[] = [
   },
   {
     id: 'res-clara',
+    username: 'cmendoza',
     slug: 'clara-mendoza',
     name: 'Dr. Clara Mendoza',
     email: 'c.mendoza@nexcure-lab.org',
@@ -444,6 +448,7 @@ export const initialResearchers: Researcher[] = [
   },
   {
     id: 'res-sora',
+    username: 'salmansoor',
     slug: 'sora-al-mansoor',
     name: 'Dr. Sora Al-Mansoor',
     email: 's.almansoor@nexcure-lab.org',
@@ -493,6 +498,7 @@ export const initialResearchers: Researcher[] = [
   },
   {
     id: 'res-david',
+    username: 'dreid',
     slug: 'david-reid',
     name: 'Prof. David Reid',
     email: 'd.reid@nexcure-lab.org',
@@ -534,6 +540,7 @@ export const initialResearchers: Researcher[] = [
   },
   {
     id: 'res-nadia',
+    username: 'nbenali',
     slug: 'nadia-benali',
     name: 'Dr. Nadia Benali',
     email: 'n.benali@nexcure-lab.org',
@@ -575,6 +582,7 @@ export const initialResearchers: Researcher[] = [
   },
   {
     id: 'res-tomas',
+    username: 'tnovak',
     slug: 'tomas-novak',
     name: 'Dr. Tomas Novak',
     email: 't.novak@nexcure-lab.org',
@@ -615,6 +623,7 @@ export const initialResearchers: Researcher[] = [
   },
   {
     id: 'res-elena',
+    username: 'ekovacs',
     slug: 'elena-kovacs',
     name: 'Elena Kovacs',
     email: 'e.kovacs@nexcure-lab.org',
@@ -655,6 +664,7 @@ export const initialResearchers: Researcher[] = [
   },
   {
     id: 'res-arjun',
+    username: 'amehta',
     slug: 'arjun-mehta',
     name: 'Dr. Arjun Mehta',
     email: 'a.mehta@nexcure-lab.org',
@@ -695,6 +705,7 @@ export const initialResearchers: Researcher[] = [
   },
   {
     id: 'res-linnea',
+    username: 'lbergstrom',
     slug: 'linnea-bergstrom',
     name: 'Dr. Linnea Bergstrom',
     email: 'l.bergstrom@nexcure-lab.org',
@@ -734,6 +745,7 @@ export const initialResearchers: Researcher[] = [
   },
   {
     id: 'res-samuel',
+    username: 'schen',
     slug: 'samuel-chen',
     name: 'Samuel Chen',
     email: 's.chen@nexcure-lab.org',

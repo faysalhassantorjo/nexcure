@@ -109,7 +109,7 @@ export function PortalResearchAreasPage() {
             {canDeleteDomain
               ? 'Full Admin control: create, browse, and remove interdisciplinary research domains.'
               : canCreateDomain
-              ? 'Researchers group can create new research domains; Admin manages deletion.'
+              ? 'Researchers system role can create new research domains; Admin manages deletion.'
               : 'Browse interdisciplinary research domains across NexCure Research Lab.'}
           </p>
         </div>
@@ -125,8 +125,8 @@ export function PortalResearchAreasPage() {
         <div className="bg-[#FAFBF9] border border-[#E3E7E3] rounded-[10px] px-4 py-3 flex items-center gap-2.5 text-xs text-[#69736D]">
           <Lock className="w-4 h-4 shrink-0 text-[#24352F]" />
           <span>
-            Members group access: you can browse research domains and request to join projects from
-            Research Projects. Creating or deleting domains requires Researchers or Admin group
+            Members system role: you can browse research domains and request to join projects from
+            Research Projects. Creating or deleting domains requires Researchers or Admin role
             permissions.
           </span>
         </div>
@@ -322,7 +322,7 @@ const PERMISSION_LABELS: Array<{ codename: DjangoPermissionCodename; label: stri
   { codename: 'request_join_project', label: 'Request to Join Project' },
   { codename: 'add_publication', label: 'Add / Edit Publications' },
   { codename: 'delete_publication', label: 'Delete Any Publication' },
-  { codename: 'change_user_group', label: 'Manage Django Group Assignments' },
+  { codename: 'change_user_group', label: 'Manage System & Organizational Roles' },
 ];
 
 const GROUPS: SystemGroup[] = ['Admin', 'Researchers', 'Members'];
@@ -340,16 +340,16 @@ export function PortalSettingsPage() {
           System Roles &amp; Settings
         </h1>
         <p className="text-sm text-[#69736D] mt-1">
-          Inspect Django REST Framework default Groups &amp; Permissions and switch active system
-          group accounts.
+          Inspect system role permissions (powered by Django Groups &amp; Permissions) and switch
+          active accounts.
         </p>
       </div>
 
       <section className="bg-white border border-[#E3E7E3] rounded-[12px] p-6 space-y-5">
         <div className="pb-3 border-b border-[#E3E7E3]">
-          <h2 className="text-base font-medium text-[#28312D]">Active System Group Account</h2>
+          <h2 className="text-base font-medium text-[#28312D]">Active System Role Account</h2>
           <p className="text-xs text-[#69736D] mt-1 leading-relaxed">
-            Switch between Django Group accounts (<span className="font-mono">Admin</span>,{' '}
+            Switch between System Role accounts (<span className="font-mono">Admin</span>,{' '}
             <span className="font-mono">Researchers</span>,{' '}
             <span className="font-mono">Members</span>) to verify role-based UI controls.
           </p>
@@ -407,10 +407,11 @@ export function PortalSettingsPage() {
       <section className="bg-white border border-[#E3E7E3] rounded-[12px] overflow-hidden">
         <div className="px-6 py-4 border-b border-[#E3E7E3]">
           <h2 className="text-base font-medium text-[#28312D]">
-            Django Groups &amp; Permissions Matrix
+            System Roles &amp; Permissions Matrix
           </h2>
           <p className="text-xs text-[#69736D] mt-0.5">
-            Default DRF <span className="font-mono">auth.Group</span> capability mapping enforced across the portal.
+            Default DRF <span className="font-mono">auth.Group</span> capability mapping enforced
+            across the portal.
           </p>
         </div>
         <div className="overflow-x-auto">

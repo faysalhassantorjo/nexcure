@@ -70,6 +70,80 @@ export interface SubmitJoinRequestInput {
   message: string;
 }
 
+export interface RegisterUserInput {
+  username: string;
+  email: string;
+  password: string;
+}
+
+export interface LoginUserInput {
+  identifier: string;
+  password: string;
+}
+
+export interface ChangePasswordInput {
+  currentPassword: string;
+  newPassword: string;
+}
+
+export interface AuthActionResult {
+  ok: boolean;
+  error?: string;
+}
+
+interface StoredCredential {
+  salt: string;
+  hash: string;
+}
+
+function bytesToHex(bytes: Uint8Array): string {
+  return Array.from(bytes)
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function createRandomSalt(): string {
+  const arr = new Uint8Array(16);
+  crypto.getRandomValues(arr);
+  return bytesToHex(arr);
+}
+
+async function hashPasswordWithSalt(password: string, salt: string): Promise<string> {
+  const encoded = new TextEncoder().encode(`${salt}:${password}`);
+  const digest = await crypto.subtle.digest('SHA-256', encoded);
+  return bytesToHex(new Uint8Array(digest));
+}
+
+function deriveDisplayNameFromUsername(username: string): string {
+  const parts = username
+    .split(/[._-]+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (parts.length === 0) return username;
+  return parts.map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
+}
+
+function deriveInitials(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length >= 2) {
+    return `${words[0].charAt(0)}${words[1].charAt(0)}`.toUpperCase();
+  }
+  return name.slice(0, 2).toUpperCase() || 'NX';
+}
+
+const USERNAME_REGEX = /^[a-zA-Z0-9._-]{3,32}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export function validatePasswordStrength(password: string): string | null {
+  if (password.length < 8) {
+    return 'Password must be at least 8 characters long.';
+  }
+  if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+    return 'Password must contain at least one letter and one number.';
+  }
+  return null;
+}
+
 interface LabDataContextValue {
   researchAreas: ResearchArea[];
   projects: Project[];
@@ -86,7 +160,13 @@ interface LabDataContextValue {
   notifications: LabNotification[];
   currentUserId: string;
   currentUser: Researcher;
+  isAuthenticated: boolean;
+  hasStoredPassword: boolean;
   setCurrentUserId: (id: string) => void;
+  registerUser: (input: RegisterUserInput) => Promise<AuthActionResult>;
+  loginUser: (input: LoginUserInput) => Promise<AuthActionResult>;
+  logoutUser: () => void;
+  changePassword: (input: ChangePasswordInput) => Promise<AuthActionResult>;
 
   // Django Group & Permission helpers
   hasPermission: (codename: DjangoPermissionCodename) => boolean;
@@ -166,8 +246,17 @@ interface LabDataContextValue {
   createPublication: (input: Omit<Publication, 'id'>) => Publication;
   updatePublication: (publicationId: string, patch: Partial<Publication>) => void;
   deletePublication: (publicationId: string) => void;
+  createOrganizationalRole: (
+    payload: Omit<OrganizationalRole, 'id'>
+  ) => { ok: true; role: OrganizationalRole } | { ok: false; error: string };
+  updateOrganizationalRole: (
+    roleId: string,
+    patch: Partial<Omit<OrganizationalRole, 'id'>>
+  ) => { ok: boolean; error?: string };
+  deleteOrganizationalRole: (roleId: string) => { ok: boolean; error?: string };
   assignOrganizationalRole: (payload: Omit<RoleAssignment, 'id'>) => { ok: boolean; error?: string };
   toggleRoleAssignmentActive: (assignmentId: string) => void;
+  removeRoleAssignment: (assignmentId: string) => void;
   submitJoinRequest: (
     input: SubmitJoinRequestInput
   ) => { ok: true; request: ProjectJoinRequest } | { ok: false; error: string };
@@ -186,7 +275,9 @@ export function LabDataProvider({ children }: { children: React.ReactNode }) {
   const [researchAreas, setResearchAreas] = useState<ResearchArea[]>(initialResearchAreas);
   const [projects, setProjects] = useState<Project[]>(initialProjects);
   const [researchers, setResearchers] = useState<Researcher[]>(initialResearchers);
-  const [organizationalRoles] = useState<OrganizationalRole[]>(initialOrganizationalRoles);
+  const [organizationalRoles, setOrganizationalRoles] = useState<OrganizationalRole[]>(
+    initialOrganizationalRoles
+  );
   const [roleAssignments, setRoleAssignments] = useState<RoleAssignment[]>(initialRoleAssignments);
   const [projectMemberships, setProjectMemberships] = useState<ProjectMembership[]>(
     initialProjectMemberships
@@ -198,12 +289,184 @@ export function LabDataProvider({ children }: { children: React.ReactNode }) {
   const [reviewRequests, setReviewRequests] = useState<ReviewRequest[]>(initialReviewRequests);
   const [joinRequests, setJoinRequests] = useState<ProjectJoinRequest[]>(initialJoinRequests);
   const [notifications, setNotifications] = useState<LabNotification[]>(initialNotifications);
-  const [currentUserId, setCurrentUserId] = useState<string>('res-henrik');
+  const [currentUserId, setCurrentUserIdState] = useState<string>('res-henrik');
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(true);
+  const [credentialsByUserId, setCredentialsByUserId] = useState<Record<string, StoredCredential>>(
+    {}
+  );
+
+  const setCurrentUserId = (id: string) => {
+    setCurrentUserIdState(id);
+    setIsAuthenticated(true);
+  };
 
   const currentUser = useMemo(
     () => researchers.find((r) => r.id === currentUserId) ?? researchers[0],
     [researchers, currentUserId]
   );
+
+  const hasStoredPassword = Boolean(credentialsByUserId[currentUser.id]);
+
+  const registerUser = async (input: RegisterUserInput): Promise<AuthActionResult> => {
+    const cleanUsername = input.username.trim();
+    const cleanEmail = input.email.trim().toLowerCase();
+
+    if (!USERNAME_REGEX.test(cleanUsername)) {
+      return {
+        ok: false,
+        error:
+          'Username must be 3–32 characters and may only contain letters, numbers, dots, underscores, or hyphens.',
+      };
+    }
+    if (!EMAIL_REGEX.test(cleanEmail)) {
+      return {
+        ok: false,
+        error: 'Please enter a valid email address.',
+      };
+    }
+    const pwError = validatePasswordStrength(input.password);
+    if (pwError) {
+      return { ok: false, error: pwError };
+    }
+
+    const duplicateUsername = researchers.some(
+      (r) => r.username.toLowerCase() === cleanUsername.toLowerCase()
+    );
+    if (duplicateUsername) {
+      return { ok: false, error: 'That username is already registered.' };
+    }
+
+    const duplicateEmail = researchers.some((r) => r.email.toLowerCase() === cleanEmail);
+    if (duplicateEmail) {
+      return { ok: false, error: 'An account with that email address already exists.' };
+    }
+
+    const now = Date.now();
+    const displayName = deriveDisplayNameFromUsername(cleanUsername);
+    const baseSlug = cleanUsername
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 64);
+    const slugExists = researchers.some((r) => r.slug === baseSlug);
+    const slug = slugExists || !baseSlug ? `${baseSlug || 'member'}-${now.toString().slice(-4)}` : baseSlug;
+
+    const newResearcher: Researcher = {
+      id: `res-${now}`,
+      username: cleanUsername,
+      slug,
+      name: displayName,
+      email: cleanEmail,
+      professionalTitle: 'Research Portal Member',
+      divisionAreaId: researchAreas[0]?.id ?? 'area-aiml',
+      status: 'Active',
+      systemGroup: 'Members',
+      avatarTone: 'sage',
+      initials: deriveInitials(displayName),
+      biography: 'Registered member of the NexCure Research Lab workspace.',
+      researchInterests: [],
+      expertise: [],
+      education: [],
+      links: {},
+      featured: false,
+    };
+
+    const salt = createRandomSalt();
+    const hash = await hashPasswordWithSalt(input.password, salt);
+
+    setResearchers((prev) => [...prev, newResearcher]);
+    setCredentialsByUserId((prev) => ({
+      ...prev,
+      [newResearcher.id]: { salt, hash },
+    }));
+    setCurrentUserIdState(newResearcher.id);
+    setIsAuthenticated(true);
+    setNotifications((prev) => [
+      {
+        id: `notif-${now}`,
+        title: 'Account registered',
+        detail: `Welcome, ${displayName}. Your account is assigned the Members System Role.`,
+        timestamp: 'Just now',
+        read: false,
+        link: '/portal/profile',
+      },
+      ...prev,
+    ]);
+
+    return { ok: true };
+  };
+
+  const loginUser = async (input: LoginUserInput): Promise<AuthActionResult> => {
+    const identifier = input.identifier.trim().toLowerCase();
+    if (!identifier || !input.password) {
+      return { ok: false, error: 'Please enter both your username or email and password.' };
+    }
+
+    const target = researchers.find(
+      (r) => r.username.toLowerCase() === identifier || r.email.toLowerCase() === identifier
+    );
+
+    if (!target) {
+      return { ok: false, error: 'Invalid username/email or password.' };
+    }
+
+    const stored = credentialsByUserId[target.id];
+    if (!stored) {
+      return {
+        ok: false,
+        error:
+          'Showcase profiles do not carry preset passwords. Use Quick Preview Sign-In below or register a new account.',
+      };
+    }
+
+    const candidateHash = await hashPasswordWithSalt(input.password, stored.salt);
+    if (candidateHash !== stored.hash) {
+      return { ok: false, error: 'Invalid username/email or password.' };
+    }
+
+    setCurrentUserIdState(target.id);
+    setIsAuthenticated(true);
+    return { ok: true };
+  };
+
+  const logoutUser = () => {
+    setIsAuthenticated(false);
+  };
+
+  const changePassword = async (input: ChangePasswordInput): Promise<AuthActionResult> => {
+    if (!isAuthenticated) {
+      return { ok: false, error: 'You must be signed in to change your password.' };
+    }
+
+    const existing = credentialsByUserId[currentUser.id];
+    if (existing) {
+      if (!input.currentPassword) {
+        return { ok: false, error: 'Please enter your current password.' };
+      }
+      const currentHash = await hashPasswordWithSalt(input.currentPassword, existing.salt);
+      if (currentHash !== existing.hash) {
+        return { ok: false, error: 'Current password is incorrect.' };
+      }
+    }
+
+    if (input.currentPassword && input.currentPassword === input.newPassword) {
+      return { ok: false, error: 'New password must be different from your current password.' };
+    }
+
+    const pwError = validatePasswordStrength(input.newPassword);
+    if (pwError) {
+      return { ok: false, error: pwError };
+    }
+
+    const salt = createRandomSalt();
+    const hash = await hashPasswordWithSalt(input.newPassword, salt);
+    setCredentialsByUserId((prev) => ({
+      ...prev,
+      [currentUser.id]: { salt, hash },
+    }));
+
+    return { ok: true };
+  };
 
   const hasPermission = (codename: DjangoPermissionCodename) => {
     const perms = DJANGO_GROUP_PERMISSIONS[currentUser.systemGroup] ?? [];
@@ -696,18 +959,82 @@ export function LabDataProvider({ children }: { children: React.ReactNode }) {
     setPublications((prev) => prev.filter((pub) => pub.id !== publicationId));
   };
 
+  const createOrganizationalRole = (
+    payload: Omit<OrganizationalRole, 'id'>
+  ): { ok: true; role: OrganizationalRole } | { ok: false; error: string } => {
+    if (!canAssignOrganizationalRoles) {
+      return {
+        ok: false,
+        error: 'Only users with the Admin system role may create organizational roles.',
+      };
+    }
+    const trimmedTitle = payload.title.trim();
+    if (!trimmedTitle) {
+      return { ok: false, error: 'Role title is required.' };
+    }
+    const newRole: OrganizationalRole = {
+      ...payload,
+      id: `role-${Date.now()}`,
+      title: trimmedTitle,
+      description: payload.description.trim(),
+    };
+    setOrganizationalRoles((prev) => [...prev, newRole]);
+    return { ok: true, role: newRole };
+  };
+
+  const updateOrganizationalRole = (
+    roleId: string,
+    patch: Partial<Omit<OrganizationalRole, 'id'>>
+  ): { ok: boolean; error?: string } => {
+    if (!canAssignOrganizationalRoles) {
+      return {
+        ok: false,
+        error: 'Only users with the Admin system role may update organizational roles.',
+      };
+    }
+    setOrganizationalRoles((prev) =>
+      prev.map((r) => (r.id === roleId ? { ...r, ...patch } : r))
+    );
+    return { ok: true };
+  };
+
+  const deleteOrganizationalRole = (roleId: string): { ok: boolean; error?: string } => {
+    if (!canAssignOrganizationalRoles) {
+      return {
+        ok: false,
+        error: 'Only users with the Admin system role may delete organizational roles.',
+      };
+    }
+    const inUse = roleAssignments.some((ra) => ra.roleId === roleId && ra.active);
+    if (inUse) {
+      return {
+        ok: false,
+        error: 'Cannot delete a role that still has active user assignments.',
+      };
+    }
+    setOrganizationalRoles((prev) => prev.filter((r) => r.id !== roleId));
+    setRoleAssignments((prev) => prev.filter((ra) => ra.roleId !== roleId));
+    return { ok: true };
+  };
+
   const assignOrganizationalRole = (payload: Omit<RoleAssignment, 'id'>) => {
     if (!canAssignOrganizationalRoles) {
       return {
         ok: false,
-        error: 'Only users in the Admin group are authorized to assign organizational positions.',
+        error: 'Only users with the Admin system role are authorized to assign organizational roles.',
       };
     }
-    if (payload.researcherId === currentUser.id) {
+    const duplicate = roleAssignments.some(
+      (ra) =>
+        ra.active &&
+        ra.researcherId === payload.researcherId &&
+        ra.roleId === payload.roleId &&
+        (ra.divisionAreaId ?? '') === (payload.divisionAreaId ?? '')
+    );
+    if (duplicate) {
       return {
         ok: false,
-        error:
-          'Governance policy prohibits users from assigning organizational roles to themselves.',
+        error: 'This user already holds an active assignment for the selected role and domain.',
       };
     }
     const newAssignment: RoleAssignment = {
@@ -720,9 +1047,23 @@ export function LabDataProvider({ children }: { children: React.ReactNode }) {
 
   const toggleRoleAssignmentActive = (assignmentId: string) => {
     if (!canAssignOrganizationalRoles) return;
+    const today = new Date().toISOString().slice(0, 10);
     setRoleAssignments((prev) =>
-      prev.map((ra) => (ra.id === assignmentId ? { ...ra, active: !ra.active } : ra))
+      prev.map((ra) => {
+        if (ra.id !== assignmentId) return ra;
+        const nextActive = !ra.active;
+        return {
+          ...ra,
+          active: nextActive,
+          endDate: nextActive ? undefined : today,
+        };
+      })
     );
+  };
+
+  const removeRoleAssignment = (assignmentId: string) => {
+    if (!canAssignOrganizationalRoles) return;
+    setRoleAssignments((prev) => prev.filter((ra) => ra.id !== assignmentId));
   };
 
   const submitJoinRequest = (
@@ -835,7 +1176,13 @@ export function LabDataProvider({ children }: { children: React.ReactNode }) {
         notifications,
         currentUserId,
         currentUser,
+        isAuthenticated,
+        hasStoredPassword,
         setCurrentUserId,
+        registerUser,
+        loginUser,
+        logoutUser,
+        changePassword,
         hasPermission,
         isAdmin,
         isResearcherGroup,
@@ -889,8 +1236,12 @@ export function LabDataProvider({ children }: { children: React.ReactNode }) {
         createPublication,
         updatePublication,
         deletePublication,
+        createOrganizationalRole,
+        updateOrganizationalRole,
+        deleteOrganizationalRole,
         assignOrganizationalRole,
         toggleRoleAssignmentActive,
+        removeRoleAssignment,
         submitJoinRequest,
         resolveJoinRequest,
         markNotificationRead,

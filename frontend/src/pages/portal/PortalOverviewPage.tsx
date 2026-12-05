@@ -87,7 +87,7 @@ export function PortalOverviewPage() {
         <div>
           <h1 className="text-2xl font-semibold tracking-[-0.015em] text-[#28312D]">Overview</h1>
           <p className="text-sm text-[#69736D] mt-0.5">
-            {currentUser.name} · {currentUser.systemGroup} Group · {currentUser.professionalTitle}
+            {currentUser.name} · {currentUser.systemGroup} · {currentUser.professionalTitle}
           </p>
         </div>
         <Button to="/portal/projects" variant="secondary" size="sm">
@@ -285,7 +285,7 @@ export function PortalOverviewPage() {
                     <div className="flex flex-wrap items-center gap-2 text-xs text-[#69736D]">
                       <span className="font-medium text-[#28312D]">{requester?.name ?? 'User'}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{requester?.systemGroup ?? 'Members'} Group</span>
+                      <span>{requester?.systemGroup ?? 'Members'}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono">{proj?.code}</span>
                       <span aria-hidden="true">·</span>

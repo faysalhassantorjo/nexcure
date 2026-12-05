@@ -102,9 +102,9 @@ export function PortalResearchersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-medium text-[#28312D]">Researchers &amp; Group Access</h1>
+          <h1 className="text-2xl font-medium text-[#28312D]">Researchers &amp; System Roles</h1>
           <p className="text-sm text-[#69736D] mt-1">
-            Directory of lab personnel, Django system groups (Admin, Researchers, Members), and domain assignments.
+            Directory of lab personnel, system roles (Admin, Researchers, Members), and domain assignments.
           </p>
         </div>
       </div>
@@ -132,12 +132,12 @@ export function PortalResearchersPage() {
           ))}
         </select>
         <select
-          aria-label="Filter by system group"
+          aria-label="Filter by system role"
           value={groupFilter}
           onChange={(e) => setGroupFilter(e.target.value as 'all' | SystemGroup)}
           className="h-10 px-3 bg-[#F6F7F5] border border-[#E3E7E3] rounded-[8px] text-sm text-[#28312D]"
         >
-          <option value="all">All Groups</option>
+          <option value="all">All System Roles</option>
           <option value="Admin">Admin</option>
           <option value="Researchers">Researchers</option>
           <option value="Members">Members</option>
@@ -162,7 +162,7 @@ export function PortalResearchersPage() {
               <thead>
                 <tr className="border-b border-[#E3E7E3] bg-[#F6F7F5]/80 text-xs font-medium text-[#69736D]">
                   <th className="py-3 px-5">User</th>
-                  <th className="py-3 px-4 whitespace-nowrap">System Group</th>
+                  <th className="py-3 px-4 whitespace-nowrap">System Role</th>
                   <th className="py-3 px-4">Organizational Role</th>
                   <th className="py-3 px-4 whitespace-nowrap">Research Domain</th>
                   <th className="py-3 px-4 whitespace-nowrap">Status</th>
@@ -275,7 +275,7 @@ export function PortalResearchersPage() {
           {canManageUserGroups && (
             <div>
               <label className="block text-xs font-medium text-[#28312D] mb-1">
-                Django System Group
+                System Role
               </label>
               <select
                 value={editGroup}

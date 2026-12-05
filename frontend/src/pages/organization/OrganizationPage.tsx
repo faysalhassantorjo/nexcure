@@ -67,7 +67,7 @@ export function OrganizationPage() {
           </p>
         </div>
         <Link
-          to="/portal/researchers"
+          to="/portal/organizational-roles"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#24352F] hover:underline whitespace-nowrap shrink-0"
         >
           <span>Manage appointments in Portal</span>

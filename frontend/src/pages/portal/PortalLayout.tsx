@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   FolderKanban,
@@ -7,6 +7,7 @@ import {
   Users,
   BookOpen,
   UserCircle,
+  KeyRound,
   Settings,
   Bell,
   Search,
@@ -15,6 +16,8 @@ import {
   ArrowLeft,
   ChevronDown,
   Check,
+  Briefcase,
+  LogOut,
 } from 'lucide-react';
 import { useLabData } from '@/src/hooks/useLabData';
 import { Logo } from '@/src/components/common/Logo';
@@ -26,8 +29,10 @@ const SIDEBAR_LINKS = [
   { label: 'Research Projects', to: '/portal/projects', icon: FolderKanban },
   { label: 'Research Domains', to: '/portal/research-areas', icon: Layers },
   { label: 'Researchers', to: '/portal/researchers', icon: Users },
+  { label: 'Organizational Roles', to: '/portal/organizational-roles', icon: Briefcase },
   { label: 'Publications', to: '/portal/publications', icon: BookOpen },
   { label: 'My Profile', to: '/portal/profile', icon: UserCircle },
+  { label: 'Change Password', to: '/portal/change-password', icon: KeyRound },
   { label: 'Settings', to: '/portal/settings', icon: Settings },
 ];
 
@@ -40,7 +45,9 @@ const DEMO_USERS = [
 export function PortalLayout() {
   const {
     currentUser,
+    isAuthenticated,
     setCurrentUserId,
+    logoutUser,
     notifications,
     markNotificationRead,
     markAllNotificationsRead,
@@ -54,6 +61,13 @@ export function PortalLayout() {
 
   const location = useLocation();
   const navigate = useNavigate();
+
+  const handleSignOut = () => {
+    setProfileMenuOpen(false);
+    setSidebarOpen(false);
+    logoutUser();
+    navigate('/login', { replace: true });
+  };
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
@@ -79,8 +93,10 @@ export function PortalLayout() {
       projects: 'Research Projects',
       'research-areas': 'Research Domains',
       researchers: 'Researchers',
+      'organizational-roles': 'Organizational Roles',
       publications: 'Publications',
       profile: 'My Profile',
+      'change-password': 'Change Password',
       settings: 'Settings',
     };
     items.push({
@@ -133,7 +149,7 @@ export function PortalLayout() {
           <div className="min-w-0">
             <p className="text-sm font-medium text-[#28312D] truncate">{currentUser.name}</p>
             <p className="text-[11px] font-medium text-[#24352F] mt-0.5 truncate">
-              {currentUser.systemGroup} Group
+              System Role: {currentUser.systemGroup}
             </p>
           </div>
         </div>
@@ -172,7 +188,7 @@ export function PortalLayout() {
         })}
       </nav>
 
-      <div className="p-4 border-t border-[#E3E7E3]">
+      <div className="p-4 border-t border-[#E3E7E3] space-y-1">
         <Link
           to="/"
           className="flex items-center gap-2 px-3 py-2 rounded-[8px] text-xs font-medium text-[#69736D] hover:text-[#24352F] hover:bg-[#F0F2EF] transition-colors"
@@ -180,9 +196,21 @@ export function PortalLayout() {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Return to Public Site</span>
         </Link>
+        <button
+          type="button"
+          onClick={handleSignOut}
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-[8px] text-xs font-medium text-[#69736D] hover:text-[#7A3333] hover:bg-[#F5EBEB]/60 transition-colors"
+        >
+          <LogOut className="w-3.5 h-3.5" />
+          <span>Sign Out</span>
+        </button>
       </div>
     </div>
   );
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+  }
 
   return (
     <div className="min-h-screen bg-[#F6F7F5] text-[#28312D] flex">
@@ -343,7 +371,7 @@ export function PortalLayout() {
                   </div>
                   <div className="p-2 border-b border-[#E3E7E3]">
                     <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#8A928D]">
-                      Switch Django Group
+                      Switch System Role
                     </p>
                     {DEMO_USERS.map((u) => {
                       const active = u.id === currentUser.id;
@@ -377,12 +405,26 @@ export function PortalLayout() {
                       Edit My Profile
                     </Link>
                     <Link
+                      to="/portal/change-password"
+                      onClick={() => setProfileMenuOpen(false)}
+                      className="block px-2.5 py-1.5 rounded-[6px] text-xs font-medium text-[#28312D] hover:bg-[#F6F7F5]"
+                    >
+                      Change Password
+                    </Link>
+                    <Link
                       to="/"
                       onClick={() => setProfileMenuOpen(false)}
                       className="block px-2.5 py-1.5 rounded-[6px] text-xs text-[#69736D] hover:bg-[#F6F7F5]"
                     >
                       Exit to Public Website
                     </Link>
+                    <button
+                      type="button"
+                      onClick={handleSignOut}
+                      className="w-full text-left px-2.5 py-1.5 rounded-[6px] text-xs font-medium text-[#7A3333] hover:bg-[#F5EBEB]/70"
+                    >
+                      Sign Out
+                    </button>
                   </div>
                 </div>
               )}

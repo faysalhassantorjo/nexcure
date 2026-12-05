@@ -8,7 +8,6 @@ import { Button } from '@/src/components/common/Button';
 import { SectionHeading } from '@/src/components/common/SectionHeading';
 import { SmartImage } from '@/src/components/common/SmartImage';
 import { ResearchAreaCard } from '@/src/components/cards/ResearchAreaCard';
-import { ProjectCard } from '@/src/components/cards/ProjectCard';
 import { ResearcherCard } from '@/src/components/cards/ResearcherCard';
 import { PublicationItem } from '@/src/components/cards/PublicationItem';
 
@@ -22,7 +21,6 @@ export function HomePage() {
     getResearcherById,
   } = useLabData();
 
-  const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
   const featuredResearchers = researchers.filter((r) => r.featured).slice(0, 4);
   const recentPublications = [...publications].sort((a, b) => b.year - a.year).slice(0, 4);
 
@@ -138,34 +136,14 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Featured Research Projects */}
-      <section className="bg-white border-y border-[#E3E7E3]">
+      {/* Research Community */}
+      <section className="border-t border-[#E3E7E3]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-18">
           <SectionHeading
-            title="Featured Projects"
-            actionLabel="Browse all projects"
-            actionTo="/projects"
+            title="Researchers"
+            actionLabel="Full directory"
+            actionTo="/researchers"
           />
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                area={getResearchAreaById(project.researchAreaId)}
-                lead={getResearcherById(project.researchLeadId)}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Research Community */}
-      <section className="max-w-[1280px] mx-auto px-5 sm:px-8 py-18">
-        <SectionHeading
-          title="Our Researchers"
-          actionLabel="Full directory"
-          actionTo="/researchers"
-        />
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {featuredResearchers.map((researcher) => (
             <ResearcherCard
@@ -183,6 +161,7 @@ export function HomePage() {
             <span>Explore organizational governance &amp; leadership structure</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
+        </div>
         </div>
       </section>
 

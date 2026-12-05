@@ -1,56 +1,113 @@
+from django.contrib.auth import update_session_auth_hash
 from django.db import transaction
 from django.db.models import Q
+from django.utils import timezone
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
-from rest_framework.permissions import DjangoModelPermissionsOrAnonReadOnly, IsAuthenticated
+from rest_framework.permissions import AllowAny, DjangoModelPermissionsOrAnonReadOnly, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
-
+from rest_framework_simplejwt.tokens import RefreshToken
 from .models import (
+    OrganizationalRole,
     Project,
     ProjectJoinRequest,
     ProjectMembership,
     Publication,
     ResearchDomain,
     ResearcherProfile,
+    RoleAssignment,
 )
 from .permissions import (
     IsAdminGroup,
+    OrganizationalRolePermission,
     ProjectJoinRequestPermission,
     ProjectPermission,
     ResearchDomainPermission,
     ResearcherProfilePermission,
+    RoleAssignmentPermission,
     is_in_group,
 )
 from .serializers import (
+    ChangePasswordSerializer,
+    LoginSerializer,
+    OrganizationalRoleSerializer,
     ProjectJoinRequestSerializer,
     ProjectMembershipSerializer,
     ProjectSerializer,
     PublicationSerializer,
+    RegisterSerializer,
     ResearchDomainSerializer,
     ResearcherProfileSerializer,
-    UserGroupUpdateSerializer,
+    RoleAssignmentSerializer,
+    UserSystemRoleUpdateSerializer,
 )
+
+
+def _serialize_user_payload(user):
+    profile = getattr(user, "researcher_profile", None)
+    if profile is not None:
+        return ResearcherProfileSerializer(profile).data
+    group = user.groups.first()
+    return {
+        "id": user.id,
+        "username": user.username,
+        "email": user.email,
+        "system_role": group.name if group else "Members",
+        "permissions": sorted(user.get_all_permissions()),
+    }
+
+
+def _issue_jwt_response(user, status_code=status.HTTP_200_OK):
+    refresh = RefreshToken.for_user(user)
+    return Response(
+        {
+            "access": str(refresh.access_token),
+            "refresh": str(refresh),
+            "user": _serialize_user_payload(user),
+        },
+        status=status_code,
+    )
+
+
+class RegisterView(APIView):
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        serializer = RegisterSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+        return _issue_jwt_response(user, status_code=status.HTTP_201_CREATED)
+
+
+class LoginView(APIView):
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        serializer = LoginSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        user = serializer.validated_data["user"]
+        return _issue_jwt_response(user, status_code=status.HTTP_200_OK)
+
+
+class ChangePasswordView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        serializer = ChangePasswordSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        request.user.set_password(serializer.validated_data["new_password"])
+        request.user.save(update_fields=["password"])
+        update_session_auth_hash(request, request.user)
+        return Response({"detail": "Password updated successfully."}, status=status.HTTP_200_OK)
 
 
 class CurrentUserView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        profile = getattr(request.user, "researcher_profile", None)
-        if profile is not None:
-            return Response(ResearcherProfileSerializer(profile).data)
-        group = request.user.groups.first()
-        return Response(
-            {
-                "id": request.user.id,
-                "username": request.user.username,
-                "email": request.user.email,
-                "system_group": group.name if group else "Members",
-                "permissions": sorted(request.user.get_all_permissions()),
-            }
-        )
+        return Response(_serialize_user_payload(request.user))
 
 
 class ResearchDomainViewSet(viewsets.ModelViewSet):
@@ -82,18 +139,18 @@ class ResearcherProfileViewSet(viewsets.ModelViewSet):
     @action(
         detail=True,
         methods=["patch"],
-        url_path="system-group",
+        url_path="system-role",
         permission_classes=[IsAdminGroup],
     )
-    def set_system_group(self, request, pk=None):
+    def set_system_role(self, request, pk=None):
         profile = self.get_object()
-        serializer = UserGroupUpdateSerializer(data=request.data)
+        serializer = UserSystemRoleUpdateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        target_group = serializer.validated_data["group"]
+        target_group = serializer.validated_data["system_role"]
 
         if profile.user_id == request.user.id and target_group.name != "Admin":
             return Response(
-                {"detail": "An Admin cannot remove their own Admin group membership."},
+                {"detail": "An Admin cannot remove their own Admin system role."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -190,3 +247,46 @@ class PublicationViewSet(viewsets.ModelViewSet):
     )
     serializer_class = PublicationSerializer
     permission_classes = [DjangoModelPermissionsOrAnonReadOnly]
+
+
+class OrganizationalRoleViewSet(viewsets.ModelViewSet):
+    queryset = OrganizationalRole.objects.prefetch_related("assignments").all()
+    serializer_class = OrganizationalRoleSerializer
+    permission_classes = [OrganizationalRolePermission]
+
+    def perform_destroy(self, instance):
+        if instance.assignments.filter(active=True).exists():
+            raise ValidationError(
+                "Cannot delete an Organizational Role that still has active assignments."
+            )
+        instance.delete()
+
+
+class RoleAssignmentViewSet(viewsets.ModelViewSet):
+    queryset = RoleAssignment.objects.select_related(
+        "researcher", "role", "domain", "assigned_by"
+    ).all()
+    serializer_class = RoleAssignmentSerializer
+    permission_classes = [RoleAssignmentPermission]
+
+    def perform_create(self, serializer):
+        researcher = serializer.validated_data["researcher"]
+        role = serializer.validated_data["role"]
+        domain = serializer.validated_data.get("domain")
+        if RoleAssignment.objects.filter(
+            researcher=researcher, role=role, domain=domain, active=True
+        ).exists():
+            raise ValidationError(
+                "This user already holds an active assignment for the selected role and domain."
+            )
+        admin_profile = getattr(self.request.user, "researcher_profile", None)
+        serializer.save(assigned_by=admin_profile)
+
+    @action(detail=True, methods=["post"], url_path="toggle-active")
+    def toggle_active(self, request, pk=None):
+        assignment = self.get_object()
+        assignment.active = not assignment.active
+        assignment.end_date = None if assignment.active else timezone.localdate()
+        assignment.save(update_fields=["active", "end_date"])
+        return Response(RoleAssignmentSerializer(assignment).data)
+

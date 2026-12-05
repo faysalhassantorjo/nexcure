@@ -420,62 +420,90 @@ export function PortalProfilePage() {
 
         {/* Read-only Assigned Roles */}
         <aside className="lg:col-span-4 space-y-6">
-          <div className="bg-white border border-[#E3E7E3] rounded-[12px] p-6 space-y-5">
-            <div>
-              <h2 className="text-sm font-medium text-[#28312D] pb-2 border-b border-[#E3E7E3]">
-                Django System Group
-              </h2>
-              <p className="text-sm font-medium text-[#24352F] mt-3">
-                {currentUser.systemGroup} Group
-              </p>
-              <p className="text-[11px] text-[#8A928D] mt-1">
-                Read-only · Managed by System Admin
+          <div className="bg-white border border-[#E3E7E3] rounded-[12px] overflow-hidden divide-y divide-[#E3E7E3]">
+            <div className="px-5 py-3.5 bg-[#F6F7F5] flex items-center justify-between gap-2">
+              <h2 className="text-sm font-semibold text-[#28312D]">Access &amp; Assignments</h2>
+              <span className="text-[11px] text-[#69736D] whitespace-nowrap">Read-only</span>
+            </div>
+
+            <div className="px-5 py-4">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <h3 className="text-xs font-semibold text-[#69736D]">System Role</h3>
+                <span className="text-[11px] text-[#8A928D] whitespace-nowrap">
+                  Managed by Admin
+                </span>
+              </div>
+              <p className="text-sm font-semibold text-[#24352F]">{currentUser.systemGroup}</p>
+              <p className="text-xs text-[#69736D] mt-1 leading-relaxed">
+                {currentUser.systemGroup === 'Admin'
+                  ? 'Full authority over domains, projects, publications, and user groups.'
+                  : currentUser.systemGroup === 'Researchers'
+                  ? 'Can create domains and projects, lead teams, and publish outputs.'
+                  : 'Browse research records, edit personal profile, and request project access.'}
               </p>
             </div>
 
-            <div className="pt-4 border-t border-[#E3E7E3]">
-              <h2 className="text-sm font-medium text-[#28312D] pb-2 border-b border-[#E3E7E3]">
-                Assigned Organizational Roles
-              </h2>
-              <p className="text-[11px] text-[#8A928D] mt-2">
-                Read-only · Managed by System Admin
-              </p>
-              <ul className="mt-3 space-y-2.5">
-                {activeAssignments.length === 0 ? (
-                  <li className="text-xs text-[#69736D]">No active formal role assignments.</li>
-                ) : (
-                  activeAssignments.map((a) => {
+            <div className="px-5 py-4">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h3 className="text-xs font-semibold text-[#69736D]">Organizational Roles</h3>
+                <span className="text-xs font-mono tabular-nums text-[#8A928D]">
+                  {activeAssignments.length}
+                </span>
+              </div>
+              {activeAssignments.length === 0 ? (
+                <p className="text-xs text-[#69736D]">No active formal role assignments.</p>
+              ) : (
+                <ul className="divide-y divide-[#E3E7E3]">
+                  {activeAssignments.map((a) => {
                     const div = a.divisionAreaId ? getResearchAreaById(a.divisionAreaId) : undefined;
                     return (
-                      <li key={a.id} className="text-xs">
-                        <p className="font-medium text-[#28312D]">{a.role.title}</p>
-                        <p className="text-[#69736D]">
+                      <li key={a.id} className="py-2.5 first:pt-0 last:pb-0">
+                        <p className="text-sm font-medium text-[#28312D]">{a.role.title}</p>
+                        <p className="text-xs text-[#69736D] mt-0.5 tabular-nums">
                           {div ? `${div.shortTitle} · ` : ''}Since {a.startDate}
                         </p>
                       </li>
                     );
-                  })
-                )}
-              </ul>
+                  })}
+                </ul>
+              )}
             </div>
 
-            <div className="pt-4 border-t border-[#E3E7E3]">
-              <h2 className="text-sm font-medium text-[#28312D] pb-2 border-b border-[#E3E7E3]">
-                Assigned Project Roles
-              </h2>
-              <ul className="mt-3 space-y-3">
-                {projectRoles.map(({ project, role, task }) => (
-                  <li key={project.id} className="text-xs space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[#8A928D]">{project.code}</span>
-                      <StatusBadge status={project.status} />
-                    </div>
-                    <p className="font-medium text-[#28312D]">{project.title}</p>
-                    <p className="text-[#24352F] font-medium">{role}</p>
-                    <p className="text-[#69736D] leading-snug">{task}</p>
-                  </li>
-                ))}
-              </ul>
+            <div className="px-5 py-4">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h3 className="text-xs font-semibold text-[#69736D]">Project Assignments</h3>
+                <span className="text-xs font-mono tabular-nums text-[#8A928D]">
+                  {projectRoles.length}
+                </span>
+              </div>
+              {projectRoles.length === 0 ? (
+                <p className="text-xs text-[#69736D]">No active project assignments.</p>
+              ) : (
+                <ul className="divide-y divide-[#E3E7E3]">
+                  {projectRoles.map(({ project, role, task }) => (
+                    <li key={project.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono tabular-nums text-xs text-[#69736D]">
+                          {project.code}
+                        </span>
+                        <StatusBadge status={project.status} />
+                      </div>
+                      <Link
+                        to={`/portal/projects/${project.id}`}
+                        className="block text-sm font-medium text-[#28312D] hover:text-[#24352F] hover:underline leading-snug"
+                      >
+                        {project.title}
+                      </Link>
+                      <dl className="grid grid-cols-[46px_1fr] gap-x-2 gap-y-1 text-xs pt-0.5">
+                        <dt className="text-[#8A928D]">Role</dt>
+                        <dd className="font-medium text-[#24352F]">{role}</dd>
+                        <dt className="text-[#8A928D]">Scope</dt>
+                        <dd className="text-[#69736D] leading-relaxed">{task}</dd>
+                      </dl>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         </aside>

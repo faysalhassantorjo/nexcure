@@ -147,6 +147,7 @@ export interface ResearcherLinks {
 
 export interface Researcher {
   id: string;
+  username: string;
   slug: string;
   name: string;
   email: string;

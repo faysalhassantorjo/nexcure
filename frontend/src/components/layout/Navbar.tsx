@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { Logo } from '@/src/components/common/Logo';
 import { Button } from '@/src/components/common/Button';
+import { useLabData } from '@/src/hooks/useLabData';
 
 const NAV_LINKS = [
   { label: 'Research', to: '/research' },
@@ -14,6 +15,7 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
+  const { isAuthenticated } = useLabData();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
@@ -49,10 +51,17 @@ export function Navbar() {
 
         <div className="flex items-center gap-3 shrink-0">
           <div className="hidden sm:block">
-            <Button to="/portal" variant="secondary" size="sm">
-              <span>Research Portal</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#69736D]" />
-            </Button>
+            {isAuthenticated ? (
+              <Button to="/portal" variant="secondary" size="sm">
+                <span>Research Portal</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#69736D]" />
+              </Button>
+            ) : (
+              <Button to="/login" variant="primary" size="sm">
+                <span>Sign In</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Button>
+            )}
           </div>
           <button
             type="button"
@@ -96,11 +105,23 @@ export function Navbar() {
             >
               Organization
             </NavLink>
-            <div className="pt-3 mt-2 border-t border-[#E3E7E3]">
-              <Button to="/portal" variant="primary" size="md" className="w-full">
-                <span>Open Research Portal</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Button>
+            <div className="pt-3 mt-2 border-t border-[#E3E7E3] space-y-2">
+              {isAuthenticated ? (
+                <Button to="/portal" variant="primary" size="md" className="w-full">
+                  <span>Open Research Portal</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Button>
+              ) : (
+                <>
+                  <Button to="/login" variant="primary" size="md" className="w-full">
+                    <span>Sign In</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Button>
+                  <Button to="/register" variant="secondary" size="md" className="w-full">
+                    <span>Create Account</span>
+                  </Button>
+                </>
+              )}
             </div>
           </nav>
         </div>

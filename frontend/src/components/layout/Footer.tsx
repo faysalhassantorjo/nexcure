@@ -86,9 +86,13 @@ export function Footer() {
               <p>Scientific Partnerships Office</p>
               <p>Nordic &amp; European Research Campus</p>
             </div>
-            <div className="pt-2 flex items-center gap-4 text-xs font-medium text-[#24352F]">
-              <Link to="/publications" className="hover:underline">
-                Open Repository
+            <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-[#24352F]">
+              <Link to="/login" className="hover:underline">
+                Sign In
+              </Link>
+              <span aria-hidden="true" className="text-[#8A928D]">·</span>
+              <Link to="/register" className="hover:underline">
+                Register
               </Link>
               <span aria-hidden="true" className="text-[#8A928D]">·</span>
               <Link to="/contact" className="hover:underline">

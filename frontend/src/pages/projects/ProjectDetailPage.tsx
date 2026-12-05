@@ -16,7 +16,6 @@ import { Breadcrumbs } from '@/src/components/common/Breadcrumbs';
 import { StatusBadge } from '@/src/components/common/StatusBadge';
 import { SmartImage } from '@/src/components/common/SmartImage';
 import { ResearcherPortrait } from '@/src/components/common/ResearcherPortrait';
-import { ProjectCard } from '@/src/components/cards/ProjectCard';
 import { EmptyState } from '@/src/components/common/EmptyState';
 import { MarkdownContent } from '@/src/components/common/MarkdownContent';
 import { Modal } from '@/src/components/common/Modal';
@@ -71,7 +70,6 @@ export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const {
     currentUser,
-    projects,
     getProjectBySlug,
     getResearchAreaById,
     getResearcherById,
@@ -91,7 +89,7 @@ export function ProjectDetailPage() {
   const editable = project ? canEditProject(project.id) : false;
   const isMember = project ? isProjectMember(project.id) : false;
   const pendingJoinRequest = project
-    ? getPendingJoinRequestForUserProject(currentUser.id, project.id)
+    ? getPendingJoinRequestForUserProject(project.id, currentUser.id)
     : undefined;
 
   const members = project ? getProjectMembers(project.id) : [];
@@ -159,10 +157,6 @@ export function ProjectDetailPage() {
   const supportingSections = groupedSections.filter(
     (s) => s.role === 'Contributor' || s.role === 'Advisor'
   );
-
-  const relatedProjects = projects
-    .filter((p) => p.id !== project.id && p.researchAreaId === project.researchAreaId)
-    .slice(0, 2);
 
   const selectedDivision = selectedMember
     ? getResearchAreaById(selectedMember.researcher.divisionAreaId)
@@ -612,7 +606,7 @@ export function ProjectDetailPage() {
               <p className="text-xs text-[#69736D] leading-relaxed">
                 Signed in as{' '}
                 <span className="font-medium text-[#28312D]">{currentUser.name}</span> (
-                {currentUser.systemGroup} Group). Submit a join request to collaborate on this
+                {currentUser.systemGroup} System Role). Submit a join request to collaborate on this
                 project.
               </p>
               <Button
@@ -632,23 +626,6 @@ export function ProjectDetailPage() {
           )}
         </aside>
       </div>
-
-      {/* Related Projects */}
-      {relatedProjects.length > 0 && (
-        <section className="pt-12 border-t border-[#E3E7E3]">
-          <h2 className="text-2xl font-medium text-[#28312D] mb-6">Related Research Projects</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {relatedProjects.map((rel) => (
-              <ProjectCard
-                key={rel.id}
-                project={rel}
-                area={getResearchAreaById(rel.researchAreaId)}
-                lead={getResearcherById(rel.researchLeadId)}
-              />
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Request to Join Modal */}
       <Modal
