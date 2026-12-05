@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-forest: #24352F;
+  --color-forest-hover: #1B2924;
+  --color-sage: #89968D;
+  --color-sage-surface: #E9EEEA;
+  --color-offwhite: #F6F7F5;
+  --color-surface: #FFFFFF;
+  --color-subtle: #F0F2EF;
+  --color-border: #E3E7E3;
+  --color-ink: #28312D;
+  --color-ink-secondary: #69736D;
+  --color-ink-muted: #8A928D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #28312D;
+    background-color: #F6F7F5;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #24352F;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "NexCure Research Lab",
+  "description": "Intelligence for Health, Innovation for Life. A multidisciplinary scientific research organization advancing Medical AI, Bioinformatics, Agricultural AI, Biomedical Vision, and Intelligent Healthcare Systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

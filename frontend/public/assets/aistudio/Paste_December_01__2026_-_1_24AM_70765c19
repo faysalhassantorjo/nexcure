@@ -1,0 +1,1134 @@
+# NexCure Research Lab — Complete Frontend UI/UX Development Brief
+
+Act as a senior product designer, UI/UX designer, and frontend engineer. Your task is to design and build a highly professional, modern, production-quality frontend for **NexCure Research Lab**, a multidisciplinary scientific research organization.
+
+Do not make this look like a generic AI-generated landing page, SaaS dashboard template, startup website, or university template. Design a distinct identity for a serious scientific research organization.
+
+The result should feel like a combination of a modern biomedical research institute, an international scientific organization, and a premium academic research center.
+
+---
+
+## 1. Project Overview
+
+**Organization:** NexCure Research Lab
+
+**Tagline:** Intelligence for Health, Innovation for Life.
+
+**Research focus:**
+- Artificial Intelligence & Machine Learning
+- Medical AI & Healthcare Informatics
+- Bioinformatics & Computational Biology
+- Agricultural AI & Smart Agriculture
+- Computer Vision & Biomedical Image Computing
+- Intelligent Healthcare Systems
+
+The lab conducts interdisciplinary research focusing on artificial intelligence, healthcare, biomedical science, computational biology, and agriculture.
+
+The website should communicate:
+- Scientific credibility
+- Innovation
+- Research excellence
+- Interdisciplinary collaboration
+- Professionalism
+- Transparency
+- Trust
+- Global research ambition
+
+---
+
+## 2. Design Direction
+
+Create a sophisticated, clean, restrained, modern, editorial-style design.
+
+The interface must feel calm, refined, and professional rather than visually loud.
+
+### Design principles
+
+- Minimal but not empty.
+- Modern but not trendy.
+- Professional but not boring.
+- Scientific but not overly technical.
+- Elegant but easy to navigate.
+- Information-rich but not cluttered.
+- Consistent spacing and visual hierarchy.
+- Excellent readability.
+- Subtle and purposeful animations.
+- High-quality typography.
+- Strong content organization.
+
+Avoid excessive visual decoration. Let typography, spacing, imagery, and layout create the visual identity.
+
+### Color palette
+
+Use a low-contrast, muted, nature-inspired palette.
+
+Primary:
+- Deep forest green: `#24352F`
+- Muted sage: `#89968D`
+- Soft sage surface: `#E9EEEA`
+- Warm off-white: `#F6F7F5`
+- White: `#FFFFFF`
+
+Neutral:
+- Primary text: `#28312D`
+- Secondary text: `#69736D`
+- Muted text: `#8A928D`
+- Border: `#E3E7E3`
+- Subtle background: `#F0F2EF`
+
+Use very limited accent colors for statuses:
+- Muted green for ongoing/active
+- Soft amber for pending
+- Muted blue-gray for informational states
+- Soft red only for errors
+
+Do not use:
+- Neon colors
+- Bright purple gradients
+- Bright blue SaaS themes
+- High-contrast color combinations everywhere
+- Excessive gradient backgrounds
+- Glowing effects
+- Rainbow status badges
+
+Maintain accessible text contrast without making the interface visually harsh.
+
+---
+
+## 3. Typography
+
+Use a modern sans-serif typography system.
+
+Preferred fonts:
+- Inter
+- Manrope
+- Geist
+
+Use a clean and consistent hierarchy.
+
+Suggested typography:
+- Large hero heading: 52–68px desktop, responsive on mobile
+- Page title: 36–48px
+- Section title: 28–36px
+- Card title: 18–22px
+- Body text: 15–17px
+- Metadata: 12–14px
+
+Headings should be elegant, slightly tight in letter spacing, and not unnecessarily bold.
+
+Avoid:
+- Huge text on every section
+- Bold text everywhere
+- Too many font sizes
+- Overly condensed fonts
+- Decorative display fonts
+
+Use font weights intentionally: 400, 500, 600, and occasionally 700.
+
+---
+
+## 4. Layout and Component Styling
+
+### Layout
+
+- Desktop-first design, but fully responsive.
+- Main content width should be around 1200–1320px.
+- Use consistent horizontal page padding.
+- Maintain generous whitespace.
+- Use CSS grid for research cards and team layouts.
+- Use flexible layouts for details pages.
+- Avoid unnecessary boxed sections.
+- Allow certain sections to be full-width where appropriate.
+
+### Cards
+
+Cards should:
+- Have a subtle border.
+- Use a white or very slightly tinted surface.
+- Have 10–14px border radius.
+- Use subtle hover transitions.
+- Avoid heavy drop shadows.
+- Avoid excessive padding.
+- Have clear content hierarchy.
+- Use consistent image ratios.
+
+### Buttons
+
+Create a consistent button system:
+- Primary: Deep forest green with soft white text.
+- Secondary: White/off-white with subtle border.
+- Text button: Minimal, with an arrow or subtle icon.
+- Icon button: Consistent size and hover background.
+
+Button radius: 8–10px.
+
+Button animations should be subtle.
+
+### Inputs
+
+- Clean borders.
+- Soft backgrounds.
+- Clear focus states.
+- Consistent height.
+- Proper labels.
+- Accessible error messages.
+- Avoid unnecessarily pill-shaped inputs.
+
+### Navigation
+
+- Clean horizontal navbar.
+- Logo and wordmark on the left.
+- Navigation links on the right.
+- Subtle active state.
+- Sticky navigation if appropriate.
+- Slight background blur only if it genuinely improves the design.
+- Mobile navigation with a proper drawer/menu.
+
+### Borders and shadows
+
+Prefer thin borders and subtle shadows.
+
+The interface should rely on layout and whitespace instead of shadows to separate content.
+
+---
+
+## 5. Branding and Logo
+
+Create a simple typographic brand presentation for NexCure.
+
+Use a minimal scientific symbol, such as an abstract combination of a cell, molecular structure, connected nodes, or a subtle cross-inspired scientific mark.
+
+Do not use:
+- Medical cross clichés
+- Complex illustrations
+- Excessively detailed logos
+- Generic AI brain icons
+- Futuristic neon symbols
+
+Logo presentation:
+
+NexCure
+RESEARCH LAB
+
+The wordmark should be elegant and readable.
+
+Use a consistent logo/wordmark in:
+- Navbar
+- Footer
+- Dashboard sidebar
+
+---
+
+## 6. Main Website Structure
+
+Create the following pages and routes.
+
+### A. Home Page — `/`
+
+Build a premium research institution homepage.
+
+#### Navbar
+- NexCure logo/wordmark
+- Research
+- Projects
+- Researchers
+- Publications
+- About
+- Contact
+- A subtle "Research Portal" or "Sign In" button
+
+#### Hero section
+
+Create a clean editorial hero layout.
+
+Left side:
+- Small label: MULTIDISCIPLINARY RESEARCH & INNOVATION
+- Heading: "Intelligence for Health, Innovation for Life."
+- Supporting description explaining the lab's focus on AI-powered healthcare, biomedical research, intelligent agriculture, and computational science.
+- Primary button: Explore Our Research
+- Secondary button: Discover Our Projects
+
+Right side:
+- High-quality scientific imagery.
+- Prefer an elegant image collage or one dominant image with a subtle secondary image.
+- Use realistic laboratory, biomedical, computational science, or agricultural research imagery.
+- No futuristic AI stock illustrations.
+
+Hero should be visually strong but restrained.
+
+#### Research areas section
+
+Title: "Research at the Intersection of Science and Intelligence"
+
+Subtitle describing interdisciplinary research.
+
+Display the six research areas using refined cards.
+
+Each card should contain:
+- Research image
+- Research area title
+- Short description
+- 2–4 research topic tags
+- Explore area link
+- Subtle hover animation
+
+Use an asymmetrical or editorial grid if appropriate. Avoid making every card look identical if the layout can remain visually consistent.
+
+#### Featured research section
+
+Title: "Research in Progress"
+
+Show 3–4 featured projects.
+
+Each project card:
+- Cover image
+- Project title
+- Research area
+- Status
+- Short abstract
+- Research lead
+- View research link
+
+#### Research impact / statistics
+
+Create a restrained metrics section with sample data:
+- Active Research Projects
+- Researchers
+- Research Domains
+- Publications
+
+Use subtle typography and minimal decoration. Do not invent absurdly large numbers. Use believable demo values or clearly configurable mock data.
+
+#### People section
+
+Title: "Meet Our Research Community"
+
+Show a selection of researchers and leadership members.
+
+Profile cards:
+- Photo
+- Name
+- Position/title
+- Research interests
+- Profile link
+
+Do not assign fake prestigious academic degrees or unrealistic credentials to demo people.
+
+#### Publications section
+
+Display recent publications.
+
+Each item:
+- Paper title
+- Authors
+- Journal/conference
+- Publication year
+- DOI if available in mock data
+- View publication link
+
+#### News / Updates
+
+Create a small section for:
+- Research announcements
+- Lab updates
+- New publications
+- Events
+
+#### CTA section
+
+A minimal collaboration section:
+
+"Collaborate with NexCure"
+
+Supporting text about academic collaboration, interdisciplinary research, and partnerships.
+
+Button: Contact the Lab
+
+#### Footer
+
+Include:
+- Logo
+- Tagline
+- Research navigation
+- Organization navigation
+- Contact information
+- Social links
+- Copyright
+- Privacy Policy
+- Terms
+
+Footer should be elegant, structured, and not overly large.
+
+---
+
+## 7. Research Areas
+
+Route:
+- `/research`
+- `/research/:slug`
+
+### Research listing page
+
+Page heading:
+"Our Research"
+
+Description:
+"Our research explores intelligent and interdisciplinary solutions across healthcare, computational biology, agriculture, and emerging technologies."
+
+Display:
+- Search research areas
+- Research category cards
+- Project counts
+- Research topics
+- Featured areas
+
+Research areas:
+1. Artificial Intelligence & Machine Learning
+2. Medical AI & Healthcare Informatics
+3. Bioinformatics & Computational Biology
+4. Agricultural AI & Smart Agriculture
+5. Computer Vision & Biomedical Image Computing
+6. Intelligent Healthcare Systems
+
+### Research area detail page
+
+Create a dynamic template for all research area pages.
+
+Page content:
+- Breadcrumb navigation
+- Area title
+- Cover image
+- Description
+- Research vision
+- Focus areas
+- Research topics
+- Projects associated with the area
+- Researchers associated with the area
+- Related publications
+
+Include a project filtering option.
+
+Important: Use one reusable dynamic page template. Do not hardcode six different pages.
+
+---
+
+## 8. Research Projects
+
+Routes:
+- `/projects`
+- `/projects/:slug`
+
+### Projects listing page
+
+Create a professional research project discovery page.
+
+Include:
+- Page title
+- Introductory description
+- Search
+- Filter by research area
+- Filter by project status
+- Sorting options
+- Grid/list toggle if useful
+
+Project cards:
+- Image
+- Project title
+- Short abstract
+- Research area
+- Status badge
+- Research lead
+- Start year
+- View details
+
+Status values:
+- Proposed
+- Ongoing
+- Completed
+- On Hold
+
+Filters should actually work with frontend mock data.
+
+### Project detail page
+
+This is one of the most important pages.
+
+Create a professional, research-focused project detail page.
+
+Sections:
+
+1. Breadcrumbs
+2. Project title
+3. Status
+4. Research area tags
+5. Cover image
+6. Abstract
+7. Research problem
+8. Objectives
+9. Methodology
+10. Research outcomes / expected outcomes
+11. Research team
+12. Principal Investigator
+13. Research Lead
+14. Contributors
+15. Timeline / progress
+16. Publications related to the project
+17. Datasets or resources, if applicable
+18. Related research projects
+
+Use tabs or section navigation if it helps usability, but do not hide all information behind tabs unnecessarily.
+
+For project timelines, use a clean vertical timeline with dates and milestone status.
+
+If a project has no publications, show a graceful "No publications available yet" state instead of a blank area.
+
+---
+
+## 9. Researchers & Team
+
+Routes:
+- `/researchers`
+- `/researchers/:slug`
+
+### Researchers listing
+
+Create a searchable researcher directory.
+
+Include:
+- Search by name
+- Filter by research area
+- Filter by role
+- Grid/list toggle if appropriate
+
+Researcher cards:
+- Profile photo
+- Name
+- Professional title
+- Research interests
+- Current division/area
+- Profile link
+
+### Researcher profile
+
+Create a high-quality academic/researcher profile page.
+
+Sections:
+- Profile photo
+- Name
+- Professional title
+- Biography
+- Current organizational positions
+- Research areas
+- Research interests
+- Skills / expertise
+- Education
+- Selected projects
+- Publications
+- External profile links (ORCID, Google Scholar, LinkedIn, GitHub, website)
+
+Make the profile page feel like a proper scientific profile, not a social media profile.
+
+---
+
+## 10. Organizational Structure
+
+Route:
+- `/organization`
+
+Create a structured organization page.
+
+Sections:
+- Executive leadership
+- Scientific advisors
+- Advisory board
+- Research division heads
+- Scientific research team
+
+Suggested positions:
+- Director of Research
+- Chief Scientific Advisor
+- International Advisory Board Member
+- Industry Advisory Board Member
+- Head of AI & Machine Learning
+- Head of Medical AI & Healthcare Informatics
+- Head of Bioinformatics & Computational Biology
+- Head of Agricultural AI & Smart Agriculture
+- Head of Computer Vision & Biomedical Image Computing
+- Principal Research Scientist
+- Senior Research Scientist
+- Research Scientist
+- Associate Research Scientist
+- Research Fellow
+- Research Associate
+- Research Assistant
+
+Organize people hierarchically and by division.
+
+Do not show every possible designation as an occupied position. Only show roles that have actual assigned people in the mock dataset. Unassigned positions must not appear as fake people.
+
+Use a clean organizational layout. Avoid huge organizational charts with excessive lines and connectors.
+
+---
+
+## 11. Publications
+
+Route:
+- `/publications`
+
+Create a professional publications directory.
+
+Features:
+- Search publications
+- Filter by year
+- Filter by research area
+- Filter by publication type
+- Sort by newest/oldest
+
+Publication types:
+- Journal Article
+- Conference Paper
+- Preprint
+- Book Chapter
+- Dataset
+- Other Research Output
+
+Each publication should show:
+- Title
+- Authors
+- Publication venue
+- Year
+- Publication type
+- DOI
+- Abstract (optional expandable)
+- External link
+
+The UI should support a clear empty state for no publications matching a filter.
+
+---
+
+## 12. About the Lab
+
+Route:
+- `/about`
+
+Sections:
+- Our mission
+- Our vision
+- Research philosophy
+- Interdisciplinary approach
+- Scientific integrity
+- Collaboration
+- Research infrastructure / capabilities (only when data exists)
+
+Use editorial layouts and meaningful imagery. Avoid generic corporate "About Us" layouts.
+
+---
+
+## 13. Contact
+
+Route:
+- `/contact`
+
+Include:
+- Contact information
+- Collaboration inquiries
+- Research partnership inquiries
+- Academic collaboration
+- General inquiries
+
+Create a contact form UI with:
+- Full name
+- Email
+- Subject
+- Inquiry category
+- Message
+
+The form should have frontend validation and success/error states. Since no backend is available yet, use a mock submit flow and clearly indicate that it is a demo submission.
+
+---
+
+## 14. Research Management Dashboard
+
+Create a separate authenticated-style dashboard UI.
+
+Route:
+- `/portal`
+- `/portal/profile`
+- `/portal/projects`
+- `/portal/projects/:id`
+- `/portal/researchers`
+- `/portal/organization`
+- `/portal/publications`
+
+This is a frontend prototype. Use mock data and simulated authentication/permissions. No backend is required at this stage.
+
+### Dashboard visual style
+
+The dashboard should use:
+- A clean left sidebar
+- Main content area
+- Top header
+- Breadcrumbs
+- Search
+- Notification icon
+- Profile menu
+- Responsive sidebar
+- Minimal cards
+- Subtle borders
+- Clean tables
+
+Do not use a generic analytics SaaS dashboard design.
+
+The dashboard should feel like an internal research management platform.
+
+### Sidebar
+
+Items:
+- Overview
+- Research Projects
+- Research Areas
+- Researchers
+- Publications
+- Organization
+- My Profile
+- Settings
+
+Show the user's role in a subtle badge.
+
+### Overview dashboard
+
+Include:
+- Welcome section
+- Projects assigned to the user
+- Ongoing projects
+- Recent research updates
+- Pending review requests
+- Upcoming milestones
+- Quick actions
+
+Use realistic sample data and restrained statistics.
+
+### Research projects dashboard
+
+Table/list:
+- Project name
+- Research area
+- Lead
+- Status
+- Last updated
+- Actions
+
+Features:
+- Search
+- Filter
+- Sorting
+- Pagination UI
+- View details
+- Edit project if permitted
+
+### Project management interface
+
+Create a project detail management page.
+
+Allow demo interactions for:
+- Editing project information
+- Updating project status
+- Adding mock research updates
+- Viewing team members
+- Assigning project roles (only for simulated authorized roles)
+- Managing milestones
+- Viewing publications
+
+Use modal or drawer-based forms where appropriate.
+
+### Researchers management
+
+Create a researchers table:
+- Name
+- Email
+- Organizational role
+- Division
+- Status
+- Actions
+
+Include:
+- Search
+- Filters
+- Researcher profile view
+- Edit profile action where authorized
+- Assign organizational roles UI for authorized users
+
+### Organization management
+
+Create a role assignment interface.
+
+Authorized demo users can:
+- Assign a position
+- Select a researcher
+- Select organizational role
+- Select division
+- Select start date
+- Select optional end date
+- Set assignment active/inactive
+
+Researchers cannot assign roles to themselves.
+
+Simulate permission restrictions. If the current demo user is unauthorized, show read-only views or hide the action controls.
+
+### Profile management
+
+Create a profile edit page.
+
+Editable:
+- Profile image
+- Biography
+- Research interests
+- Expertise
+- Education
+- ORCID
+- Google Scholar
+- GitHub
+- LinkedIn
+- Website
+
+Display read-only assigned organizational roles and project roles.
+
+Use:
+- Edit mode
+- Save changes
+- Cancel
+- Success toast
+- Validation errors
+
+Changes should persist in frontend state during the demo.
+
+---
+
+## 15. Mock Data Architecture
+
+Do not hardcode content inside each page component.
+
+Create a centralized mock data layer.
+
+Suggested structure:
+
+- `researchAreas`
+- `projects`
+- `researchers`
+- `organizationalRoles`
+- `roleAssignments`
+- `publications`
+- `projectMemberships`
+- `projectUpdates`
+- `milestones`
+- `news`
+
+Every entity should use consistent IDs and relationships.
+
+For example:
+- Projects reference research area IDs.
+- Projects reference researcher IDs.
+- Researchers reference assigned organizational roles.
+- Publications reference project IDs and author IDs.
+- Project memberships reference project IDs and researcher IDs.
+
+Use reusable selectors/helpers to retrieve related data.
+
+Keep the mock data realistic but clearly fictional. Do not create fake real-world affiliations, DOI numbers, journal names, or claims of actual published research. If using sample publications, clearly mark them as demo/sample records or use fictional venues.
+
+All listing pages, filters, cards, profile pages, and detail pages must derive their content from this shared mock data.
+
+---
+
+## 16. Interactions and UX
+
+The website should feel like a real working product, not just a static screenshot.
+
+Implement:
+- Functional navbar navigation
+- Responsive mobile menu
+- Search interactions
+- Research area filters
+- Project filters
+- Researcher filters
+- Publication filters
+- Sorting
+- Tabs where appropriate
+- Modal/drawer interactions
+- Form validation
+- Toast notifications
+- Dropdowns
+- Pagination
+- Profile edit mode
+- Dashboard sidebar navigation
+- Simulated role switching for demo/testing if appropriate
+- Empty states
+- Loading skeletons where useful
+- Error states
+- Confirmation dialogs for destructive actions
+- Breadcrumb navigation
+
+All visible buttons must do something meaningful.
+
+Do not add buttons that have no functionality.
+
+---
+
+## 17. Motion and Animation
+
+Use subtle and professional motion.
+
+Examples:
+- 150–250ms transitions
+- Gentle fade-in on content
+- Slight image scale on card hover
+- Smooth hover background changes
+- Subtle button movement
+- Drawer transitions
+- Modal transitions
+- Accordion transitions
+- Smooth scrolling when appropriate
+
+Use motion sparingly.
+
+Do not:
+- Animate every element
+- Use bouncing effects
+- Use scroll-triggered animation excessively
+- Use animated gradients
+- Use parallax everywhere
+- Use long entrance animations
+- Sacrifice usability for animation
+
+Respect reduced-motion accessibility settings.
+
+---
+
+## 18. Image Direction
+
+Use high-quality realistic imagery related to:
+- Biomedical research
+- Clinical technology
+- Microscopy
+- Molecular biology
+- Laboratory equipment
+- AI-assisted medical imaging
+- Agricultural research
+- Crop health
+- Plant disease research
+- Scientific computing
+
+Image treatment:
+- Natural lighting
+- Muted tones
+- Realistic compositions
+- Editorial photography
+- Consistent crop
+- Soft corners
+- No text embedded in images
+
+Avoid:
+- Generic AI-generated human faces
+- Futuristic neon laboratory scenes
+- Blue glowing brains
+- Overused stock images of people pointing at laptops
+- Images that look like science fiction
+
+---
+
+## 19. Responsive Design
+
+Desktop:
+- Full navigation
+- 2–4 column grids depending on content
+- Wide project layouts
+- Sidebar dashboard
+
+Tablet:
+- 2-column grids
+- Compact navigation
+- Adjusted content width
+
+Mobile:
+- Single-column layouts
+- Mobile drawer navigation
+- Stacked filters or horizontal scroll filters where appropriate
+- Responsive typography
+- Proper touch targets
+- Tables transformed into readable cards or horizontal scroll when appropriate
+- Dashboard sidebar becomes drawer
+
+Never allow horizontal overflow unintentionally.
+
+---
+
+## 20. Technical Stack
+
+Use the following frontend stack:
+
+- React
+- Vite
+- TypeScript
+- Tailwind CSS
+- React Router
+- Lucide React
+- TanStack Query only if useful for mock data architecture
+- React Hook Form + Zod for forms where appropriate
+- Framer Motion for subtle animations only
+
+Use reusable components.
+
+Suggested component structure:
+
+- Navbar
+- Footer
+- Logo
+- Button
+- Badge
+- SectionHeading
+- ResearchAreaCard
+- ProjectCard
+- ResearcherCard
+- PublicationItem
+- Breadcrumbs
+- SearchInput
+- FilterBar
+- EmptyState
+- Modal
+- Drawer
+- Tabs
+- Toast
+- Pagination
+- DashboardSidebar
+- DashboardHeader
+- DataTable
+
+Do not over-engineer. Use clean React patterns.
+
+---
+
+## 21. Suggested Folder Structure
+
+Organize the frontend logically:
+
+src/
+  app/
+    router.tsx
+    providers.tsx
+  assets/
+  components/
+    common/
+    layout/
+    cards/
+    forms/
+    navigation/
+    dashboard/
+  pages/
+    home/
+    research/
+    projects/
+    researchers/
+    publications/
+    organization/
+    about/
+    contact/
+    portal/
+  data/
+    mock/
+  hooks/
+  lib/
+  types/
+  styles/
+
+Keep components reusable, but don't create abstractions for everything.
+
+Separate:
+- UI components
+- Page layouts
+- Mock data
+- Types
+- Utilities
+- Routing
+
+---
+
+## 22. Code Quality
+
+- Use TypeScript properly.
+- Avoid `any`.
+- Avoid giant components.
+- Keep page components reasonably small.
+- Use reusable components where appropriate.
+- Maintain consistent naming.
+- Keep mock data separate from UI.
+- Use proper React keys.
+- Avoid unnecessary re-renders.
+- Do not duplicate content across pages.
+- Make routing work properly.
+- Use semantic HTML.
+- Implement accessibility basics.
+- Add clear loading, empty, and error states.
+- Ensure the application runs without console errors.
+- Do not leave broken links or dead buttons.
+
+---
+
+## 23. What I Expect You to Deliver
+
+Build a complete, navigable frontend prototype, not just a homepage mockup.
+
+The first impression should be exceptionally polished.
+
+Prioritize these pages for the initial implementation:
+
+1. Homepage
+2. Research areas listing
+3. Research area detail
+4. Research projects listing
+5. Project detail
+6. Researchers listing
+7. Researcher profile
+8. Organizational structure
+9. Publications
+10. About
+11. Contact
+12. Research portal/dashboard
+13. Profile management
+14. Project management UI
+
+Every page should have consistent design language and realistic sample content.
+
+Use your judgment to improve the layout and usability. You are allowed to refine the information architecture if it improves UX, but do not remove important functionality.
+
+---
+
+## 24. Final Design Quality Checklist
+
+Before finishing, review the entire application as a senior designer.
+
+Check:
+
+- Does this look like a credible research organization?
+- Is the color palette calm and cohesive?
+- Is there too much card usage?
+- Is spacing consistent?
+- Are headings properly sized?
+- Are cards visually repetitive?
+- Are borders too strong?
+- Are shadows excessive?
+- Are buttons consistent?
+- Does every page share the same visual identity?
+- Does the homepage have a strong but restrained hero?
+- Are research areas easy to explore?
+- Is the project detail page information organized?
+- Are researcher profiles professional?
+- Does the dashboard feel like a research platform rather than a generic SaaS admin template?
+- Does the mobile layout work?
+- Do all interactions work?
+- Are there any dead buttons?
+- Are there any overflow issues?
+- Does the design avoid the typical AI-generated website aesthetic?
+
+Make necessary refinements before considering the implementation complete.
+
+**Final objective:** Build a clean, elegant, professional scientific research website and management interface for NexCure Research Lab that looks like a real institution with a carefully considered identity—not a template.
