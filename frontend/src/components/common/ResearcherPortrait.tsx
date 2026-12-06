@@ -3,7 +3,7 @@ import { Researcher } from '@/src/types/research';
 
 interface ResearcherPortraitProps {
   researcher: Pick<Researcher, 'name' | 'initials' | 'avatarTone' | 'professionalTitle'>;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'full';
   className?: string;
 }
 
@@ -26,11 +26,15 @@ export function ResearcherPortrait({
       ? 'w-10 h-10 text-xs rounded-[8px]'
       : size === 'lg'
       ? 'w-24 h-24 text-2xl rounded-[12px]'
+      : size === 'full'
+      ? 'w-full h-full text-xl sm:text-2xl rounded-none'
       : 'w-14 h-14 text-sm rounded-[10px]';
 
   return (
     <div
-      className={`relative shrink-0 overflow-hidden border ${tone.bg} ${tone.fg} ${tone.line} ${dimensions} flex items-center justify-center font-medium tracking-tight select-none ${className}`}
+      className={`relative shrink-0 overflow-hidden ${
+        size === 'full' ? '' : `border ${tone.line}`
+      } ${tone.bg} ${tone.fg} ${dimensions} flex items-center justify-center font-medium tracking-tight select-none ${className}`}
       aria-label={`Portrait plate for ${researcher.name}`}
     >
       <svg

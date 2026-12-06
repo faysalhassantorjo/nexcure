@@ -19,6 +19,9 @@ export function ResearchAreaDetailPage() {
     getResearchersByArea,
     getPublicationsByArea,
     getResearcherById,
+    getActiveAssignmentsForResearcher,
+    getProjectsForResearcher,
+    getPublicationsByResearcher,
   } = useLabData();
 
   const area = slug ? getResearchAreaBySlug(slug) : undefined;
@@ -128,13 +131,21 @@ export function ResearchAreaDetailPage() {
           </Button>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {areaResearchers.map((researcher) => (
-            <ResearcherCard
-              key={researcher.id}
-              researcher={researcher}
-              division={area}
-            />
-          ))}
+          {areaResearchers.map((researcher) => {
+            const primaryRole = getActiveAssignmentsForResearcher(researcher.id)
+              .slice()
+              .sort((a, b) => a.role.rankOrder - b.role.rankOrder)[0]?.role.title;
+            return (
+              <ResearcherCard
+                key={researcher.id}
+                researcher={researcher}
+                division={area}
+                roleTitle={primaryRole}
+                projectCount={getProjectsForResearcher(researcher.id).length}
+                publicationCount={getPublicationsByResearcher(researcher.id).length}
+              />
+            );
+          })}
         </div>
       </section>
 

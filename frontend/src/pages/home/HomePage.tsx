@@ -19,6 +19,9 @@ export function HomePage() {
     publications,
     getResearchAreaById,
     getResearcherById,
+    getActiveAssignmentsForResearcher,
+    getProjectsForResearcher,
+    getPublicationsByResearcher,
   } = useLabData();
 
   const featuredResearchers = researchers.filter((r) => r.featured).slice(0, 4);
@@ -145,13 +148,21 @@ export function HomePage() {
             actionTo="/researchers"
           />
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {featuredResearchers.map((researcher) => (
-            <ResearcherCard
-              key={researcher.id}
-              researcher={researcher}
-              division={getResearchAreaById(researcher.divisionAreaId)}
-            />
-          ))}
+          {featuredResearchers.map((researcher) => {
+            const primaryRole = getActiveAssignmentsForResearcher(researcher.id)
+              .slice()
+              .sort((a, b) => a.role.rankOrder - b.role.rankOrder)[0]?.role.title;
+            return (
+              <ResearcherCard
+                key={researcher.id}
+                researcher={researcher}
+                division={getResearchAreaById(researcher.divisionAreaId)}
+                roleTitle={primaryRole}
+                projectCount={getProjectsForResearcher(researcher.id).length}
+                publicationCount={getPublicationsByResearcher(researcher.id).length}
+              />
+            );
+          })}
         </div>
         <div className="mt-6 flex justify-end">
           <Link
